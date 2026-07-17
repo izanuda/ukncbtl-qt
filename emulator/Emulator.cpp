@@ -547,7 +547,7 @@ void Emulator_PrepareScreenRGB32(void* pImageBits, const quint32* colors)
     quint32 palette = 0;       // Palette
     qint32 palettecurrent[8]; // Current palette; update each time we change the "palette" variable
     for (int i = 0; i < 8; i++)
-        palettecurrent[i] = 0xFF0000000;
+        palettecurrent[i] = 0xFF000000;
     quint8 pbpgpr = 0;         // 3-bit Y-value modifier
     for (int yy = 0; yy < 307; yy++)
     {
