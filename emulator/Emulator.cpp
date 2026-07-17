@@ -512,8 +512,9 @@ bool Emulator_LoadROMCartridge(int slot, LPCTSTR sFilePath)
     size_t dwBytesRead = ::fread(pImage, 1, 24 * 1024, fpFile);
     if (dwBytesRead != 24 * 1024)
     {
-        AlertWarning(QT_TRANSLATE_NOOP("Emulator", "Failed to load ROM cartridge image."));
         ::free(pImage);
+        ::fclose(fpFile);
+        AlertWarning(QT_TRANSLATE_NOOP("Emulator", "Failed to load ROM cartridge image."));
         return false;
     }
 
