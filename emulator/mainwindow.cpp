@@ -2,7 +2,6 @@
 #include <QAction>
 #include <QClipboard>
 #include <QDateTime>
-#include <QDesktopWidget>
 #include <QDockWidget>
 #include <QFileDialog>
 #include <QLabel>
@@ -93,7 +92,7 @@ MainWindow::MainWindow(QWidget *parent) :
     m_memory = new QMemoryView();
 
     QVBoxLayout *vboxlayout = new QVBoxLayout;
-    vboxlayout->setMargin(4);
+    vboxlayout->setContentsMargins(4, 4, 4, 4);
     vboxlayout->setSpacing(4);
     vboxlayout->addWidget(m_screen);
     vboxlayout->addWidget(m_keyboard);

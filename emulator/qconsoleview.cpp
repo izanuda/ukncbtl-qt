@@ -28,7 +28,7 @@ QConsoleView::QConsoleView()
     m_edit = new QLineEdit();
 
     QVBoxLayout *vboxlayout = new QVBoxLayout;
-    vboxlayout->setMargin(0);
+    vboxlayout->setContentsMargins(0, 0, 0, 0);
     vboxlayout->setSpacing(4);
     vboxlayout->addWidget(m_log);
     QHBoxLayout *hboxlayout = new QHBoxLayout;
@@ -460,7 +460,7 @@ void QConsoleView::cmdPrintAllBreakpoints(const ConsoleCommandParams &)
 
     while (*pbps != 0177777)
     {
-        QString line;  line.sprintf("  %06ho\r\n", *pbps);
+        QString line = QString::asprintf("  %06ho\r\n", *pbps);
         this->print(line);
         pbps++;
     }

@@ -1,6 +1,7 @@
 ﻿#include "stdafx.h"
 #include <QApplication>
 #include <QCloseEvent>
+#include <QJSEngine>
 #include "main.h"
 #include "mainwindow.h"
 #include "Emulator.h"
@@ -80,7 +81,7 @@ bool QEmulator::isBreakpoint()
 {
     return Emulator_IsBreakpoint();
 }
-QScriptValue QEmulator::getCPUBreakpoints()
+QJSValue QEmulator::getCPUBreakpoints()
 {
     const quint16* bps = Emulator_GetCPUBreakpointList();
 
@@ -92,15 +93,15 @@ QScriptValue QEmulator::getCPUBreakpoints()
         count++;
     }
 
-    QScriptEngine* engine = m_window->getEngine();
-    QScriptValue list = engine->newArray(count);
+    QJSEngine* engine = m_window->getEngine();
+    QJSValue list = engine->newArray(count);
     for (int i = 0; i < count; i++)
     {
-        list.setProperty(i, engine->newVariant(bps[i]));
+        list.setProperty(i, bps[i]);
     }
     return list;
 }
-QScriptValue QEmulator::getPPUBreakpoints()
+QJSValue QEmulator::getPPUBreakpoints()
 {
     const quint16* bps = Emulator_GetPPUBreakpointList();
 
@@ -112,11 +113,11 @@ QScriptValue QEmulator::getPPUBreakpoints()
         count++;
     }
 
-    QScriptEngine* engine = m_window->getEngine();
-    QScriptValue list = engine->newArray(count);
+    QJSEngine* engine = m_window->getEngine();
+    QJSValue list = engine->newArray(count);
     for (int i = 0; i < count; i++)
     {
-        list.setProperty(i, engine->newVariant(bps[i]));
+        list.setProperty(i, bps[i]);
     }
     return list;
 }
@@ -252,7 +253,7 @@ void QEmulator::consolePrint(const QString &message)
 //////////////////////////////////////////////////////////////////////
 // QEmulatorProcessor
 
-QEmulatorProcessor::QEmulatorProcessor(QScriptEngine *engine, CProcessor *processor)
+QEmulatorProcessor::QEmulatorProcessor(QJSEngine *engine, CProcessor *processor)
     : m_engine(engine), m_processor(processor)
 {
 }
@@ -304,7 +305,7 @@ uchar QEmulatorProcessor::readByte(ushort addr)
     return (addr & 1) ? word & 0xff : (word >> 8) & 0xff;
 }
 
-QScriptValue QEmulatorProcessor::disassemble(ushort addr)
+QJSValue QEmulatorProcessor::disassemble(ushort addr)
 {
     CMemoryController* pMemCtl = m_processor->GetMemoryController();
     quint16 buffer[4];
@@ -319,11 +320,11 @@ QScriptValue QEmulatorProcessor::disassemble(ushort addr)
     char instr[8], args[32];
     int instrlen = DisassembleInstruction(buffer, addr, instr, args);
 
-    QScriptValue list = m_engine->newArray(4);
-    list.setProperty(0, m_engine->newVariant(addr));
-    list.setProperty(1, m_engine->newVariant(instr));
-    list.setProperty(2, m_engine->newVariant(args));
-    list.setProperty(3, m_engine->newVariant(instrlen));
+    QJSValue list = m_engine->newArray(4);
+    list.setProperty(0, addr);
+    list.setProperty(1, instr);
+    list.setProperty(2, args);
+    list.setProperty(3, instrlen);
     return list;
 }
 
@@ -362,36 +363,22 @@ void QScriptWindow::runScript(const QString & script)
     raise();
     activateWindow();
 
+    m_static.setText(tr("Running script..."));
+    Global_getApplication()->processEvents();
+
     QString message;
-    for (;;)
+
+    QJSValue result = m_engine.evaluate(script);
+    if (result.isError())
     {
-        m_static.setText(tr("Syntax check..."));
-        Global_getApplication()->processEvents();
-
-        QScriptSyntaxCheckResult checkResult = QScriptEngine::checkSyntax(script);
-        if (checkResult.state() != QScriptSyntaxCheckResult::Valid)
-        {
-            message = tr("Syntax check FAILED:\n\n%1\n\nat line %2 column %3.")
-                    .arg(checkResult.errorMessage())
-                    .arg(checkResult.errorLineNumber())
-                    .arg(checkResult.errorColumnNumber());
-            break;
-        }
-
-        m_static.setText(tr("Running script..."));
-        Global_getApplication()->processEvents();
-
-        m_engine.setProcessEventsInterval(250);
-        QScriptValue result = m_engine.evaluate(script);
-        if (m_aborted)
-        {
-            message.append(tr("The script was STOPPED."));
-            break;
-        }
-
+        message = tr("The script FAILED:\n\n%1\n\nat line %2.")
+                  .arg(result.toString())
+                  .arg(result.property("lineNumber").toString());
+    }
+    else
+    {
         message.append(tr("The script FINISHED. The result is:\n\n"))
-        .append(result.toString());
-        break;
+                .append(result.toString());
     }
 
     m_static.setText(message);
@@ -401,28 +388,12 @@ void QScriptWindow::runScript(const QString & script)
 
 void QScriptWindow::cancelButtonPressed()
 {
-    if (m_engine.isEvaluating())
-    {
-        m_aborted = true;
-        m_engine.abortEvaluation();
-    }
-    else  // The script is not running
-    {
-        QDialog::reject();  // Close the window
-    }
+    QDialog::reject();  // Close the window
 }
 
 void QScriptWindow::reject()
 {
-    if (m_engine.isEvaluating())
-    {
-        m_aborted = true;
-        m_engine.abortEvaluation();
-    }
-    else  // The script is not running
-    {
-        QDialog::reject();
-    }
+    QDialog::reject();
 }
 
 

@@ -6,7 +6,7 @@
 #include "Emulator.h"
 #include "emubase/Emubase.h"
 #include "qsoundout.h"
-#include <QTime>
+#include <QElapsedTimer>
 #include <QFile>
 
 
@@ -30,7 +30,7 @@ bool m_okEmulatorSound = false;
 bool m_okEmulatorSoundAY = false;
 
 long m_nFrameCount = 0;
-QTime m_emulatorTime;
+QElapsedTimer m_emulatorTime;
 int m_nTickCount = 0;
 quint32 m_dwEmulatorUptime = 0;  // UKNC uptime, seconds, from turn on or reset, increments every 25 frames
 long m_nUptimeFrameCount = 0;

@@ -8,7 +8,7 @@
 #include <QVBoxLayout>
 #include <QPushButton>
 #include <QLabel>
-#include <QScriptEngine>
+#include <QJSEngine>
 
 
 class QScriptWindow;
@@ -34,7 +34,7 @@ class QEmulatorProcessor : public QObject
     Q_PROPERTY(bool halt READ isHalt)
 
 public:
-    QEmulatorProcessor(QScriptEngine* engine, CProcessor* processor);
+    QEmulatorProcessor(QJSEngine* engine, CProcessor* processor);
 
 public slots:
     /// \brief Get the name of the processor: "CPU" or "PPU".
@@ -76,12 +76,12 @@ public slots:
     /// \brief Disassemble one instruction at the given address.
     /// \param addr memory address
     /// \return Array of four: { address, instruction, arguments, instruction length }.
-    QScriptValue disassemble(ushort addr);
+    QJSValue disassemble(ushort addr);
 
     //TODO: writeWord(addr, value);
 
 private:
-    QScriptEngine* m_engine;
+    QJSEngine* m_engine;
     CProcessor* m_processor;
 };
 
@@ -126,9 +126,9 @@ public slots:
     /// \brief Check if the emulator stopped on a breakpoint.
     bool isBreakpoint();
     /// \brief Get list of breakpoint addresses for CPU.
-    QScriptValue getCPUBreakpoints();
+    QJSValue getCPUBreakpoints();
     /// \brief Get list of breakpoint addresses for PPU.
-    QScriptValue getPPUBreakpoints();
+    QJSValue getPPUBreakpoints();
 
     /// \brief Save screenshot to PNG file.
     void saveScreenshot(const QString& filename);
@@ -207,7 +207,7 @@ public:
 public:
     void runScript(const QString & script);
     bool isAborted() const { return m_aborted; }
-    QScriptEngine* getEngine() { return &m_engine; }
+    QJSEngine* getEngine() { return &m_engine; }
 
 public slots:
     void reject();
@@ -219,7 +219,7 @@ private:
     QVBoxLayout m_vlayout;
     QLabel m_static;
     QPushButton m_cancelButton;
-    QScriptEngine m_engine;
+    QJSEngine m_engine;
     bool m_aborted;
     QEmulator * m_emulator;
 };

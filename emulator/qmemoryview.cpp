@@ -450,11 +450,9 @@ void QMemoryView::keyPressEvent(QKeyEvent *event)
 
 void QMemoryView::wheelEvent(QWheelEvent * event)
 {
-    if (event->orientation() == Qt::Horizontal)
-        return;
     event->accept();
 
-    int steps = -event->delta() / 60;
+    int steps = -event->angleDelta().y() / 8;
     scrollBy(steps * 16);
 }
 
