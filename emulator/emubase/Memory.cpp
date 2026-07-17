@@ -10,7 +10,6 @@ UKNCBTL. If not, see <http://www.gnu.org/licenses/>. */
 
 /// \file Memory.cpp  Memory controller classes implementation
 
-#include "stdafx.h"
 #include "Memory.h"
 #include "Board.h"
 #include "Processor.h"

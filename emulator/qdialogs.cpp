@@ -1,5 +1,4 @@
-﻿#include "stdafx.h"
-#include "qdialogs.h"
+﻿#include "qdialogs.h"
 #include <QMessageBox>
 
 

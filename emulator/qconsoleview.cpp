@@ -1,5 +1,4 @@
-﻿#include "stdafx.h"
-#include "qconsoleview.h"
+﻿#include "qconsoleview.h"
 #include <QLabel>
 #include <QLineEdit>
 #include <QTextEdit>

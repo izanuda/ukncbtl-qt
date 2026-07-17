@@ -1,6 +1,4 @@
-﻿#include "stdafx.h"
-
-#if !defined(QT_NO_DEBUG)
+﻿#if !defined(QT_NO_DEBUG)
 
 #include "UnitTests.h"
 

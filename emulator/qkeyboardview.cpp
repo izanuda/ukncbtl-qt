@@ -1,5 +1,4 @@
-﻿#include "stdafx.h"
-#include <QtGui>
+﻿#include <QtGui>
 #include "qkeyboardview.h"
 #include "Emulator.h"
 

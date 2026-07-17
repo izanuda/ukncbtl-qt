@@ -1,5 +1,4 @@
-﻿#include "stdafx.h"
-#include <QAction>
+﻿#include <QAction>
 #include <QClipboard>
 #include <QDateTime>
 #include <QDockWidget>

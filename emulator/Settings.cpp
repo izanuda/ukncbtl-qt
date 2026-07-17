@@ -1,5 +1,4 @@
-﻿#include "stdafx.h"
-#include <QSettings>
+﻿#include <QSettings>
 #include "main.h"
 
 

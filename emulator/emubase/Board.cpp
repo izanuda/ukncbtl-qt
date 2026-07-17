@@ -10,7 +10,6 @@ UKNCBTL. If not, see <http://www.gnu.org/licenses/>. */
 
 /// \file Board.cpp  Motherboard class implementation
 
-#include "stdafx.h"
 #include "Emubase.h"
 #include "Board.h"
 

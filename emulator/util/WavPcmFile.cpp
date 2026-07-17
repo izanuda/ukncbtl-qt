@@ -10,7 +10,6 @@ UKNCBTL. If not, see <http://www.gnu.org/licenses/>. */
 
 // WavPcmFile.cpp
 
-#include "stdafx.h"
 #include "WavPcmFile.h"
 #include <stdio.h>
 

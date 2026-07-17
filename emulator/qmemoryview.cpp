@@ -1,5 +1,4 @@
-﻿#include "stdafx.h"
-#include <QtGui>
+﻿#include <QtGui>
 #include <QMenu>
 #include <QPainter>
 #include <QScrollBar>

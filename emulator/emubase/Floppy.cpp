@@ -12,7 +12,6 @@ UKNCBTL. If not, see <http://www.gnu.org/licenses/>. */
 /// \brief Floppy controller and drives emulation
 /// \details See defines in header file Emubase.h
 
-#include "stdafx.h"
 #include <sys/stat.h>
 #include "Emubase.h"
 

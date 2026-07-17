@@ -10,7 +10,6 @@ UKNCBTL. If not, see <http://www.gnu.org/licenses/>. */
 
 /// \file Processor.cpp  KM1801VM2 processor class implementation
 
-#include "stdafx.h"
 #include "Processor.h"
 #include "Emubase.h"
 

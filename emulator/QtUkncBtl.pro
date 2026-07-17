@@ -27,7 +27,6 @@ SOURCES += main.cpp \
     UnitTests.cpp \
     qdialogs.cpp
 HEADERS += mainwindow.h \
-    stdafx.h \
     util/WavPcmFile.h \
     Common.h \
     emubase/Processor.h \
@@ -47,6 +46,7 @@ HEADERS += mainwindow.h \
     qscripting.h \
     UnitTests.h \
     qdialogs.h
+PRECOMPILED_HEADER = stdafx.h
 FORMS += mainwindow.ui
 RESOURCES += QtUkncBtl.qrc
 RC_ICONS = images/ukncbtl.ico
@@ -57,6 +57,7 @@ QT += multimedia
 DEFINES -= UNICODE _UNICODE
 CONFIG += c++11
 QMAKE_CXXFLAGS += -std=c++11
+CONFIG += precompile_header
 ICON = images/ukncbtl.icns
 
 TS_FILES = $$files(lang/*.ts, false)

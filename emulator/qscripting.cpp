@@ -1,5 +1,4 @@
-﻿#include "stdafx.h"
-#include <QApplication>
+﻿#include <QApplication>
 #include <QCloseEvent>
 #include <QJSEngine>
 #include "main.h"

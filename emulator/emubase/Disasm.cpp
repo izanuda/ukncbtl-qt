@@ -12,7 +12,6 @@ UKNCBTL. If not, see <http://www.gnu.org/licenses/>. */
 /// \brief Disassembler for KM1801VM2 processor
 /// \details See defines in header file Emubase.h
 
-#include "stdafx.h"
 #include "Defines.h"
 #include "Emubase.h"
 

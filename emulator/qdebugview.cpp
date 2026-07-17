@@ -1,5 +1,4 @@
-﻿#include "stdafx.h"
-#include <QtGui>
+﻿#include <QtGui>
 #include <QMenu>
 #include <QStyleFactory>
 #include <QStyleOptionFocusRect>

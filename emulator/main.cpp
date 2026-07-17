@@ -1,5 +1,4 @@
-﻿#include "stdafx.h"
-#include <QApplication>
+﻿#include <QApplication>
 #include <QtCore/QThread>
 #include <QtCore/QTimer>
 #include <QSettings>

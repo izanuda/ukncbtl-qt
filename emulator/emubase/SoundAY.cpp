@@ -14,7 +14,6 @@ UKNCBTL. If not, see <http://www.gnu.org/licenses/>. */
 // Based on various code snippets by Ville Hallik, Michael Cuddy,
 // Tatsuyuki Satoh, Fabrice Frances, Nicola Salmoria.
 
-#include "stdafx.h"
 #include "Emubase.h"
 
 #define MAX_OUTPUT 0x0ffff

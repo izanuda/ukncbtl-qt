@@ -1,6 +1,5 @@
 ﻿// Common.cpp
 
-#include "stdafx.h"
 #include <QClipboard>
 #include <QMessageBox>
 #include <QGuiApplication>
