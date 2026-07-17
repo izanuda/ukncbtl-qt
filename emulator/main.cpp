@@ -164,6 +164,7 @@ void Global_showFps(double framesPerSecond)
 
 void Global_loadTranslation(const QString &filename)
 {
+    Q_UNUSED(filename)
 }
 
 void RestoreSettings()
